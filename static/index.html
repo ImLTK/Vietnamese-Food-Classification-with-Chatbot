@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vietnamese Food Recognition — Upload a dish photo and chat with an AI assistant about Vietnamese cuisine.">
+    <title>Vietnamese Food Recognition</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+
+
+        <!-- ─── Main Area ──────────────────────────────────────────────────── -->
+        <main class="main-area">
+            <!-- Top bar -->
+            <div class="top-bar">
+                <h2>Vietnamese Food Recognition</h2>
+            </div>
+
+            <!-- Chat area -->
+            <div class="chat-area">
+                <!-- Welcome state -->
+                <div class="welcome-state" id="welcome-state">
+                    <div class="welcome-icon">🍜</div>
+                    <h2>What dish would you like to identify?</h2>
+                    <p>Upload a photo of a Vietnamese dish below. I'll identify it and answer any questions you have about it.</p>
+                </div>
+
+                <!-- Messages -->
+                <div class="messages-container" id="messages-container"></div>
+
+                <!-- Typing indicator -->
+                <div class="typing-row" id="typing-row">
+                    <div class="typing-inner">
+                        <div class="message-avatar" style="background:transparent;"><img src="/assets/robot.png" style="width:100%;height:100%;object-fit:contain;border-radius:50%;" alt="Bot avatar"></div>
+                        <div class="typing-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom input area -->
+            <div class="input-area-wrapper">
+                <div class="input-area">
+                    <!-- Image upload box -->
+                    <div class="upload-box" id="upload-box">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="17 8 12 3 7 8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="12" y1="3" x2="12" y2="15" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <p class="upload-label">Drop an image here, or <span>browse</span></p>
+                        <p class="upload-hint">JPG, PNG up to 10MB</p>
+                        <img class="image-preview" id="image-preview" alt="Uploaded food image">
+                        <button class="remove-image-btn" id="remove-image-btn" title="Remove image">&times;</button>
+                        <input type="file" id="file-input" accept="image/*">
+                    </div>
+
+                    <!-- Predict row -->
+                    <div class="predict-row">
+                        <button class="predict-btn" id="predict-btn" disabled>Identify Dish</button>
+                        <span class="prediction-label" id="prediction-label">
+                            Detected: <span class="dish-name" id="dish-name"></span>
+                        </span>
+                    </div>
+
+                    <!-- Suggestion chips -->
+                    <div class="suggestions" id="suggestions">
+                        <button class="suggestion-chip" data-query="What is this dish?">What is this dish?</button>
+                        <button class="suggestion-chip" data-query="How is it prepared?">How is it prepared?</button>
+                        <button class="suggestion-chip" data-query="What are the main ingredients?">Main ingredients?</button>
+                    </div>
+
+                    <!-- Chat input bar -->
+                    <div class="chat-input-bar">
+                        <input type="text" class="chat-input" id="chat-input" placeholder="Ask about this dish..." disabled>
+                        <button class="send-btn" id="send-btn" disabled>
+                            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                        </button>
+                    </div>
+
+                    <p class="input-footer">Vietnamese Food Recognition AI</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
