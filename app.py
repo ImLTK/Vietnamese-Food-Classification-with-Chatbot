@@ -2,6 +2,7 @@ import os
 import sys
 import io
 import torch
+torch.set_num_threads(1)
 import timm
 from torchvision import transforms
 from PIL import Image
