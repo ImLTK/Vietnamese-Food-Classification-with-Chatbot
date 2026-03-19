@@ -8,7 +8,6 @@ timm
 Pillow
 google-genai
 python-dotenv
-sentence-transformers
 numpy
 pypdf
 faiss-cpu

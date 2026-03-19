@@ -1,8 +1,20 @@
-from sentence_transformers import SentenceTransformer
-import numpy as np  
+import os
+import numpy as np
+from google import genai
+from dotenv import load_dotenv
 
-model = SentenceTransformer("all-MiniLM-L6-v2", device="cpu")
+# Ensure environment variables (like GEMINI_API_KEY) are loaded
+load_dotenv()
+
+# Initialize the Gemini GenAI client
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 def embed_text(text):
-    vector = model.encode(text)
-    return np.array(vector, dtype=np.float32)
+    """
+    Generates a 768-dimensional text embedding using Google Gemini API.
+    """
+    response = client.models.embed_content(
+        model="models/gemini-embedding-001",
+        contents=text
+    )
+    return np.array(response.embeddings[0].values, dtype=np.float32)
