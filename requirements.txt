@@ -1,0 +1,15 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+Flask==3.0.0
+Flask-Cors==4.0.0
+torch
+torchvision
+timm
+Pillow
+google-genai
+python-dotenv
+sentence-transformers
+numpy
+pypdf
+faiss-cpu
+gunicorn==21.2.0
